@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sons das Vogais - Brincando com a Fala</title>
+
+  <!-- Ícones e fontes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Poetsen+One&display=swap" rel="stylesheet">
+
+  <style>
+        /* ===== PALETA DE CORES ATUALIZADA (baseada na imagem) ===== */
+        :root{
+      --primary: #2498B5;            /* Azul escuro principal */
+      --primary-light: #2498B5;      /* Azul claro / turquesa */
+      --secondary: #2498B5;          /* Verde-água secundário */
+      --accent: #9cd6f0;             /* Azul bebê de destaque */
+      --success: #51cf66;
+      --warning: #ffd43b;
+      --danger: #ff6b6b;
+      --text: #0f414e;
+      --text-light: #6b7c8c;
+      --background: #f5faff;         /* Fundo muito claro azulado */
+      --white: #ffffff;
+      --gray: #e2e8f0;
+      --gray-dark: #a0aec0;
+      --border-radius: 20px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+      --gradient: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      --gradient-secondary: linear-gradient(135deg, var(--primary), var(--primary-light));
+      --gradient-accent: linear-gradient(135deg, var(--accent), var(--primary-light));
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --glass: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.2);
+  }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--cinza-fundo);
+      color: #2498B5;
+      overflow-x: hidden;
+    }
+
+    /* ======= CABEÇALHO ======= */
+    header {
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-bottom: 3px solid #e6f1f5;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--azul-escuro);
+      font-size: 1.6rem;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .logo img {
+      width: 42px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #0f414e;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+            background-color: #2498B5;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(36, 152, 181, 0.3);
+        }
+
+    /* ======= CONTEÚDO PRINCIPAL ======= */
+    main {
+      max-width: 1300px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 0 30px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    h1 {
+      font-family: "Poppins", sans-serif;
+      font-size: 2.4rem;
+      color: var(--azul-escuro);
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--azul-claro), #d8eef6);
+      color: var(--azul-escuro);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: 0.3s;
+      box-shadow: 0 2px 8px rgba(67,120,137,0.2);
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(5, 56, 73, 0.412);
+    }
+
+    /* ======= GRID ======= */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 40px;
+      justify-items: center;
+    }
+
+    /* ======= CARD ======= */
+    .activity-card {
+      border-radius: 25px;
+      width: 100%;
+      max-width: 280px;
+      padding: 30px 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.121);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      background: white;
+      border: 2px solid transparent; /* Borda transparente inicial */
+    }
+
+    /* EFEITO DE BORDA AO PASSAR O MOUSE */
+    .activity-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border: 2px solid #2498B5; /* Borda azul ao passar o mouse */
+    }
+
+    /* Efeito adicional para destacar ainda mais */
+    .activity-card:hover::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      border-radius: 28px;
+      z-index: -1;
+      animation: borderGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes borderGlow {
+      from {
+        opacity: 0.7;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .activity-card img {
+      width: 70px;
+      margin-bottom: 20px;
+      filter: brightness(0) saturate(100%) invert(13%) sepia(30%) saturate(1300%) hue-rotate(162deg) brightness(95%) contrast(90%);
+      transition: transform 0.3s ease;
+    }
+
+    /* Efeito no ícone ao passar o mouse */
+    .activity-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .activity-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--azul-escuro);
+      transition: color 0.3s ease;
+    }
+
+    /* Efeito no título ao passar o mouse */
+    .activity-card:hover .activity-title {
+      color: #2498B5;
+    }
+
+    .activity-description {
+      font-size: 0.95rem;
+      color: #35505c;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .nivel {
+      background-color: #d7f5e9;
+      color: #0b7a53;
+      font-size: 0.9rem;
+      border-radius: 25px;
+      padding: 6px 14px;
+      display: inline-block;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Efeito no nível ao passar o mouse */
+    .activity-card:hover .nivel {
+      background-color: #2498B5;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .progresso {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background-color: #c7f7c7;
+      color: #1a7f1a;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      padding: 5px 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Efeito no progresso ao passar o mouse */
+    .activity-card:hover .progresso {
+      transform: scale(1.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .progresso.pendente {
+      background-color: #fff3e0;
+      color: #FF9800;
+    }
+
+    /* ======= RODAPÉ ======= */
+    footer {
+      background-color: var(--azul-claro);
+      text-align: center;
+      padding: 20px;
+      font-size: 1rem;
+      color: var(--azul-escuro);
+      margin-top: 80px;
+      font-weight: 500;
+    }
+
+    /* ======= RESPONSIVIDADE ======= */
+    @media (max-width: 900px) {
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      header {
+        padding: 15px 30px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .page-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .activities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .activity-card {
+        max-width: 90%;
+      }
+      
+      /* Ajuste para mobile - borda mais sutil */
+      .activity-card:hover::before {
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ======= CABEÇALHO ======= -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      Brincando com a Fala
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+        <li><a href="atividades.html" class="active"><i class="fas fa-gamepad"></i> Atividades</a></li>
+        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Progresso</a></li>
+        <li><a href="perfil.html"><i class="fas fa-user"></i> Perfil</a></li>
+        <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======= CONTEÚDO PRINCIPAL ======= -->
+  <main>
+    <div class="page-header">
+      <h1>Sons das Vogais</h1>
+      <a href="atividades.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Voltar para Atividades
+      </a>
+    </div>
+
+    <div class="activities-grid">
+
+      <div class="activity-card" onclick="startActivity('A')">
+        <div class="progresso pendente">Pendente</div>
+        <img src="icones/alfabeto.png" alt="Letra A">
+        <h2 class="activity-title">Letra A</h2>
+        <p class="activity-description">Pratique a pronúncia da vogal A como em "Abacaxi" e "Amor".</p>
+        <span class="nivel">Vogal</span>
+      </div>
+
+      <div class="activity-card" onclick="startActivity('E')">
+        <div class="progresso pendente">Pendente</div>
+        <img src="icones/alfabeto.png" alt="Letra E">
+        <h2 class="activity-title">Letra E</h2>
+        <p class="activity-description">Pratique a pronúncia da vogal E como em "Elefante" e "Escola".</p>
+        <span class="nivel">Vogal</span>
+      </div>
+
+      <div class="activity-card" onclick="startActivity('I')">
+        <div class="progresso pendente">Pendente</div>
+        <img src="icones/alfabeto.png" alt="Letra I">
+        <h2 class="activity-title">Letra I</h2>
+        <p class="activity-description">Pratique a pronúncia da vogal I como em "Igreja" e "Ilha".</p>
+        <span class="nivel">Vogal</span>
+      </div>
+
+      <div class="activity-card" onclick="startActivity('O')">
+        <div class="progresso pendente">Pendente</div>
+        <img src="icones/alfabeto.png" alt="Letra O">
+        <h2 class="activity-title">Letra O</h2>
+        <p class="activity-description">Pratique a pronúncia da vogal O como em "Ovo" e "Olho".</p>
+        <span class="nivel">Vogal</span>
+      </div>
+
+      <div class="activity-card" onclick="startActivity('U')">
+        <div class="progresso pendente">Pendente</div>
+        <img src="icones/alfabeto.png" alt="Letra U">
+        <h2 class="activity-title">Letra U</h2>
+        <p class="activity-description">Pratique a pronúncia da vogal U como em "Uva" e "Urso".</p>
+        <span class="nivel">Vogal</span>
+      </div>
+
+      <div class="activity-card" onclick="startActivity('Vogais')">
+        <div class="progresso pendente">Pendente</div>
+        <img src="icones/alfabeto.png" alt="Todas as Vogais">
+        <h2 class="activity-title">Todas as Vogais</h2>
+        <p class="activity-description">Pratique a sequência completa A-E-I-O-U e palavras com vogais.</p>
+        <span class="nivel">Revisão</span>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Brincando com a Fala. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    function startActivity(vogal) {
+      // Redireciona para a página de pronúncia com a vogal selecionada
+      window.location.href = `pronunciavogal.html?vogal=${vogal}`;
+    }
+
+    // Melhora a acessibilidade dos cards
+    document.querySelectorAll('.activity-card').forEach((card, index) => {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      
+      card.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          const vogais = ['A', 'E', 'I', 'O', 'U', 'Vogais'];
+          startActivity(vogais[index]);
+        }
+      });
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      if (confirm('Tem certeza que deseja sair?')) {
+        window.location.href = 'login.html';
+      }
+    });
+  </script>
+</body>
+</html>

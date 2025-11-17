@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Brincando com a Fala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Brincando com a Fala" class="logo">
+                    <h1>Brincando com a Fala</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="atividades.html"><i class="fas fa-gamepad"></i> Atividades</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Progresso</a></li>
+                        <li><a href="perfil.html" class="active"><i class="fas fa-user"></i> Perfil</a></li>
+                        <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div id="message-container"></div>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="avatar-img" src="https://via.placeholder.com/150" alt="Avatar do usuário">
+                        <button class="edit-avatar-btn" id="edit-avatar-btn"><i class="fas fa-camera"></i></button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="user-name">Maria Silva</h2>
+                        <p id="user-role">Responsável</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">Atividades</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">87%</span>
+                                <span class="stat-label">Progresso</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">30</span>
+                                <span class="stat-label">Dias</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-section">
+                        <h3>Informações Pessoais</h3>
+                        <form class="profile-form" id="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Nome Completo</label>
+                                    <input type="text" id="name" value="Maria Silva">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">E-mail</label>
+                                    <input type="email" id="email" value="maria@exemplo.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Telefone</label>
+                                    <input type="tel" id="phone" value="(11) 99999-9999">
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-type">Tipo de Usuário</label>
+                                    <select id="user-type">
+                                        <option value="parent" selected>Responsável</option>
+                                        <option value="therapist">Terapeuta</option>
+                                        <option value="educator">Educador</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Salvar Alterações</button>
+                        </form>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Alterar Senha</h3>
+                        <form class="password-form" id="password-form">
+                            <div class="form-group">
+                                <label for="current-password">Senha Atual</label>
+                                <input type="password" id="current-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">Nova Senha</label>
+                                <input type="password" id="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirmar Nova Senha</label>
+                                <input type="password" id="confirm-password">
+                            </div>
+                            <button type="submit" class="btn-primary">Alterar Senha</button>
+                        </form>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Configurações</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <span>Notificações por e-mail</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="email-notifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <span>Relatórios semanais</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="weekly-reports" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <span>Modo de alto contraste</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="high-contrast">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Brincando com a Fala. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- Modal para troca de avatar -->
+    <div class="modal" id="avatar-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Alterar Avatar</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="avatar-options" id="avatar-options">
+                <!-- As opções de avatar serão preenchidas via JavaScript -->
+            </div>
+            <div class="upload-avatar">
+                <p>Ou faça upload da sua própria imagem:</p>
+                <input type="file" id="avatar-upload" accept="image/*">
+            </div>
+            <button class="btn-primary" id="save-avatar" style="margin-top: 1rem;">Salvar Avatar</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== GERENCIAMENTO DE PERFIL =====
+        
+        // Função para exibir mensagens de feedback
+        function showMessage(message, type = 'success') {
+            const messageContainer = document.getElementById('message-container');
+            const messageEl = document.createElement('div');
+            messageEl.className = `message ${type}`;
+            messageEl.textContent = message;
+            messageContainer.appendChild(messageEl);
+            
+            // Remove a mensagem após 5 segundos
+            setTimeout(() => {
+                messageEl.remove();
+            }, 5000);
+        }
+
+        // ===== SALVAR INFORMAÇÕES DO PERFIL =====
+        
+        // Função para salvar dados no localStorage
+        function saveToLocalStorage(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // Função para carregar dados do localStorage
+        function loadFromLocalStorage(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+
+        // Carregar dados do perfil ao iniciar a página
+        function loadProfileData() {
+            const profileData = loadFromLocalStorage('userProfile');
+            
+            if (profileData) {
+                // Preencher informações pessoais
+                document.getElementById('name').value = profileData.name || '';
+                document.getElementById('email').value = profileData.email || '';
+                document.getElementById('phone').value = profileData.phone || '';
+                document.getElementById('user-type').value = profileData.userType || 'parent';
+                
+                // Atualizar avatar
+                if (profileData.avatar) {
+                    document.getElementById('avatar-img').src = profileData.avatar;
+                }
+                
+                // Atualizar nome no cabeçalho
+                document.getElementById('user-name').textContent = profileData.name || 'Usuário';
+                
+                // Atualizar tipo de usuário no cabeçalho
+                const userTypeText = {
+                    'parent': 'Responsável',
+                    'therapist': 'Terapeuta',
+                    'educator': 'Educador'
+                };
+                document.getElementById('user-role').textContent = userTypeText[profileData.userType] || 'Responsável';
+                
+                // Carregar configurações
+                document.getElementById('email-notifications').checked = profileData.settings?.emailNotifications !== false;
+                document.getElementById('weekly-reports').checked = profileData.settings?.weeklyReports !== false;
+                document.getElementById('high-contrast').checked = profileData.settings?.highContrast || false;
+            }
+        }
+
+        // Salvar informações do perfil
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const profileData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                userType: document.getElementById('user-type').value,
+                avatar: document.getElementById('avatar-img').src,
+                settings: {
+                    emailNotifications: document.getElementById('email-notifications').checked,
+                    weeklyReports: document.getElementById('weekly-reports').checked,
+                    highContrast: document.getElementById('high-contrast').checked
+                }
+            };
+            
+            saveToLocalStorage('userProfile', profileData);
+            showMessage('Informações salvas com sucesso!');
+            
+            // Atualizar nome no cabeçalho
+            document.getElementById('user-name').textContent = profileData.name;
+            
+            // Atualizar tipo de usuário no cabeçalho
+            const userTypeText = {
+                'parent': 'Responsável',
+                'therapist': 'Terapeuta',
+                'educator': 'Educador'
+            };
+            document.getElementById('user-role').textContent = userTypeText[profileData.userType] || 'Responsável';
+        });
+
+        // ===== GERENCIAMENTO DE SENHA =====
+        
+        document.getElementById('password-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validações básicas
+            if (!currentPassword) {
+                showMessage('Por favor, insira sua senha atual.', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showMessage('A nova senha deve ter pelo menos 6 caracteres.', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showMessage('As senhas não coincidem.', 'error');
+                return;
+            }
+            
+            // Em uma aplicação real, aqui você faria uma requisição para o servidor
+            // Para este exemplo, vamos apenas simular o sucesso
+            
+            // Limpar os campos
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            
+            showMessage('Senha alterada com sucesso!');
+        });
+
+        // ===== GERENCIAMENTO DE AVATAR =====
+        
+        // Abrir modal de avatar
+        document.getElementById('edit-avatar-btn').addEventListener('click', function() {
+            document.getElementById('avatar-modal').style.display = 'flex';
+            loadAvatarOptions();
+        });
+
+        // Fechar modal de avatar
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('avatar-modal').style.display = 'none';
+        });
+
+        // Fechar modal ao clicar fora
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('avatar-modal')) {
+                document.getElementById('avatar-modal').style.display = 'none';
+            }
+        });
+
+        // Carregar opções de avatar
+        function loadAvatarOptions() {
+            const avatarOptionsContainer = document.getElementById('avatar-options');
+            avatarOptionsContainer.innerHTML = '';
+            
+            // Lista de avatares padrão
+            const defaultAvatars = [
+                'https://via.placeholder.com/150/4e54c8/ffffff?text=U1',
+                'https://via.placeholder.com/150/8f94fb/ffffff?text=U2',
+                'https://via.placeholder.com/150/ff6b6b/ffffff?text=U3',
+                'https://via.placeholder.com/150/4ecdc4/ffffff?text=U4',
+                'https://via.placeholder.com/150/51cf66/ffffff?text=U5',
+                'https://via.placeholder.com/150/ffd43b/ffffff?text=U6',
+                'https://via.placeholder.com/150/4e54c8/ffffff?text=U7',
+                'https://via.placeholder.com/150/8f94fb/ffffff?text=U8'
+            ];
+            
+            defaultAvatars.forEach((avatar, index) => {
+                const avatarOption = document.createElement('div');
+                avatarOption.className = 'avatar-option';
+                if (avatar === document.getElementById('avatar-img').src) {
+                    avatarOption.classList.add('selected');
+                }
+                
+                avatarOption.innerHTML = `<img src="${avatar}" alt="Avatar ${index + 1}">`;
+                
+                avatarOption.addEventListener('click', function() {
+                    // Remover seleção de todos
+                    document.querySelectorAll('.avatar-option').forEach(option => {
+                        option.classList.remove('selected');
+                    });
+                    
+                    // Adicionar seleção ao clicado
+                    this.classList.add('selected');
+                });
+                
+                avatarOptionsContainer.appendChild(avatarOption);
+            });
+        }
+
+        // Salvar avatar selecionado
+        document.getElementById('save-avatar').addEventListener('click', function() {
+            const selectedAvatar = document.querySelector('.avatar-option.selected');
+            
+            if (selectedAvatar) {
+                const newAvatarSrc = selectedAvatar.querySelector('img').src;
+                document.getElementById('avatar-img').src = newAvatarSrc;
+                
+                // Atualizar no localStorage
+                const profileData = loadFromLocalStorage('userProfile') || {};
+                profileData.avatar = newAvatarSrc;
+                saveToLocalStorage('userProfile', profileData);
+                
+                showMessage('Avatar alterado com sucesso!');
+                document.getElementById('avatar-modal').style.display = 'none';
+            } else {
+                showMessage('Por favor, selecione um avatar.', 'error');
+            }
+        });
+
+        // Upload de avatar personalizado
+        document.getElementById('avatar-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(event) {
+                    const newAvatarSrc = event.target.result;
+                    document.getElementById('avatar-img').src = newAvatarSrc;
+                    
+                    // Atualizar no localStorage
+                    const profileData = loadFromLocalStorage('userProfile') || {};
+                    profileData.avatar = newAvatarSrc;
+                    saveToLocalStorage('userProfile', profileData);
+                    
+                    showMessage('Avatar personalizado salvo com sucesso!');
+                    document.getElementById('avatar-modal').style.display = 'none';
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ===== SALVAR CONFIGURAÇÕES AUTOMATICAMENTE =====
+        
+        // Salvar configurações quando alteradas
+        document.querySelectorAll('.settings-list input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const profileData = loadFromLocalStorage('userProfile') || {};
+                
+                if (!profileData.settings) {
+                    profileData.settings = {};
+                }
+                
+                profileData.settings.emailNotifications = document.getElementById('email-notifications').checked;
+                profileData.settings.weeklyReports = document.getElementById('weekly-reports').checked;
+                profileData.settings.highContrast = document.getElementById('high-contrast').checked;
+                
+                saveToLocalStorage('userProfile', profileData);
+                showMessage('Configurações salvas!');
+            });
+        });
+
+        // ===== LOGOUT =====
+        
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Tem certeza que deseja sair?')) {
+                // Em uma aplicação real, aqui você faria o logout
+                // Redirecionar para a página de login
+                window.location.href = 'login.html';
+            }
+        });
+
+        // ===== INICIALIZAÇÃO =====
+        
+        // Carregar dados do perfil quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfileData();
+        });
+    </script>
+</body>
+</html>

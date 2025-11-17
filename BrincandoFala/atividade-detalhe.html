@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Atividade - Brincando com a Fala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET E CONFIGURAÇÕES GLOBAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4e54c8;
+            --primary-light: #8f94fb;
+            --secondary: #ff6b6b;
+            --accent: #4ecdc4;
+            --success: #51cf66;
+            --warning: #ffd43b;
+            --danger: #ff6b6b;
+            --text: #2d3748;
+            --text-light: #718096;
+            --background: #f7fafc;
+            --white: #ffffff;
+            --gray: #e2e8f0;
+            --gray-dark: #a0aec0;
+            --border-radius: 20px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), #ff8e8e);
+            --gradient-accent: linear-gradient(135deg, var(--accent), #67e6dc);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --glass: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .logo-container h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== NAVEGAÇÃO ===== */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+            margin: 0;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background: var(--gradient);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(78, 84, 200, 0.3);
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            padding: 1.5rem 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .breadcrumb-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-light);
+        }
+
+        /* ===== DETALHES DA ATIVIDADE ===== */
+        .activity-detail {
+            padding: 3rem 0;
+        }
+
+        .activity-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .activity-icon-large {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 3rem;
+            box-shadow: 0 8px 20px rgba(78, 84, 200, 0.3);
+        }
+
+        .activity-level-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .activity-description {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== EXERCÍCIOS ===== */
+        .exercises-section {
+            margin-bottom: 3rem;
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .exercise-card.completed {
+            border-color: var(--success);
+            position: relative;
+        }
+
+        .exercise-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 30px;
+            height: 30px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .exercise-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .exercise-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .exercise-status {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .exercise-status.pending {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--danger);
+        }
+
+        .exercise-status.completed {
+            background: rgba(81, 207, 102, 0.1);
+            color: var(--success);
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+            box-shadow: 0 6px 20px rgba(78, 84, 200, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(78, 84, 200, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(78, 84, 200, 0.3);
+        }
+
+        .btn-large {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+        }
+
+        .btn-disabled {
+            background: var(--gray);
+            color: var(--gray-dark);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .actions-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== PROGRESSO ===== */
+        .progress-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--background);
+            border-radius: 10px;
+        }
+
+        .progress-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* ===== SEÇÃO DO QUIZ ===== */
+        .quiz-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            text-align: center;
+            border: 2px solid var(--gray);
+            transition: var(--transition);
+        }
+
+        .quiz-section.unlocked {
+            border-color: var(--accent);
+            background: linear-gradient(to bottom, var(--white), rgba(78, 205, 196, 0.05));
+        }
+
+        .quiz-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .quiz-status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-status.locked {
+            background: rgba(160, 174, 192, 0.2);
+            color: var(--gray-dark);
+        }
+
+        .quiz-status.unlocked {
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--accent);
+        }
+
+        .quiz-description {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== MODAL DE EXERCÍCIO ===== */
+        .exercise-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--white);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .exercise-display {
+            margin-bottom: 2rem;
+        }
+
+        .exercise-display-image {
+            max-width: 300px;
+            margin: 0 auto 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .exercise-display-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .exercise-display-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .speech-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .speech-btn {
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .speech-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(78, 84, 200, 0.3);
+        }
+
+        .speech-btn.recording {
+            background: var(--danger);
+        }
+
+        .feedback {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.success {
+            background: rgba(81, 207, 102, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .feedback.error {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--gray);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: var(--white);
+            margin: 0;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1.5rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+            .exercises-grid { grid-template-columns: 1fr; }
+            .actions-container { flex-direction: column; align-items: center; }
+            .progress-header { flex-direction: column; gap: 1rem; text-align: center; }
+            .modal-footer { flex-direction: column; gap: 1rem; }
+            .speech-controls { flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+            .activity-header { padding: 1.5rem; }
+            .exercise-card { padding: 1.5rem; }
+            .modal-body { padding: 1.5rem; }
+            .modal-header { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Brincando com a Fala" class="logo">
+                <h1>Brincando com a Fala</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="atividades.html"><i class="fas fa-gamepad"></i> Atividades</a></li>
+                    <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Progresso</a></li>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Perfil</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="index.html"><i class="fas fa-home"></i> Início</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="atividades.html">Atividades</a>
+                <i class="fas fa-chevron-right"></i>
+                <span id="breadcrumb-activity">Detalhes da Atividade</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="activity-detail">
+            <div class="activity-header fade-in">
+                <div class="activity-icon-large" id="activity-icon">
+                    <i class="fas fa-font"></i>
+                </div>
+                <span class="activity-level-badge" id="activity-level">Nível: Iniciante</span>
+                <h1 id="activity-title">Sons das Vogais</h1>
+                <p class="activity-description" id="activity-description">
+                    Aprenda e pratique a pronúncia das vogais A, E, I, O, U com reconhecimento de voz.
+                    Esta atividade ajuda no desenvolvimento da articulação e clareza na fala.
+                </p>
+            </div>
+
+            <div class="progress-section fade-in">
+                <div class="progress-header">
+                    <h2>Seu Progresso</h2>
+                    <div class="progress-percent" id="overall-progress">0% Completo</div>
+                </div>
+                
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span class="progress-number" id="completed-exercises">0</span>
+                        <span class="progress-label">Exercícios Concluídos</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="progress-number" id="correct-answers">0%</span>
+                        <span class="progress-label">Taxa de Acerto</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="progress-number" id="time-spent">0min</span>
+                        <span class="progress-label">Tempo de Prática</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>Progresso Geral</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercises-section fade-in">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Exercícios</h2>
+                <div class="exercises-grid" id="exercises-grid">
+                    <!-- Exercícios serão inseridos via JavaScript -->
+                </div>
+                
+                <div class="actions-container">
+                    <button class="btn btn-primary btn-large" id="start-activity">
+                        <i class="fas fa-play-circle"></i>
+                        Começar Atividade
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DO QUIZ - AGORA APÓS OS EXERCÍCIOS -->
+            <div class="quiz-section fade-in" id="quiz-section">
+                <div class="quiz-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <span class="quiz-status locked" id="quiz-status">Quiz Bloqueado</span>
+                <h2>Quiz Final</h2>
+                <p class="quiz-description" id="quiz-description">
+                    Complete todos os exercícios para desbloquear o quiz e testar seus conhecimentos.
+                </p>
+                <button class="btn btn-secondary btn-large" id="take-quiz" disabled>
+                    <i class="fas fa-question-circle"></i>
+                    Fazer Quiz
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE EXERCÍCIO -->
+    <div class="exercise-modal" id="exercise-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Exercício</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="exercise-display">
+                    <div class="exercise-display-image">
+                        <img id="exercise-image" src="" alt="Imagem do exercício">
+                    </div>
+                    <div class="exercise-display-text" id="exercise-text">Pronuncie: A</div>
+                </div>
+
+                <div class="speech-controls">
+                    <button class="speech-btn" id="start-record">
+                        <i class="fas fa-microphone"></i> Gravar Pronúncia
+                    </button>
+                    <button class="speech-btn" id="play-example">
+                        <i class="fas fa-volume-up"></i> Ouvir Exemplo
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="exercise-instructions">
+                    <p><strong>Instruções:</strong> Clique em "Gravar Pronúncia" e fale claramente a palavra mostrada acima.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="prev-exercise">
+                    <i class="fas fa-arrow-left"></i> Anterior
+                </button>
+                <div>
+                    <span id="exercise-counter">Exercício 1 de 5</span>
+                </div>
+                <button class="btn btn-primary" id="next-exercise">
+                    Próximo <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DO QUIZ -->
+    <div class="exercise-modal" id="quiz-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="quiz-title">Quiz: Sons das Vogais</h2>
+                <button class="close-modal" id="close-quiz">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h3>Teste seus conhecimentos!</h3>
+                        <p>Responda às perguntas para verificar o que você aprendeu</p>
+                    </div>
+                    
+                    <div class="quiz-progress">
+                        <div class="progress-bar-label">
+                            <span>Progresso do Quiz</span>
+                            <span id="quiz-progress-text">1/5</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question" id="quiz-question">
+                        <h3 id="question-text">Qual vogal está representada na imagem?</h3>
+                        <div class="exercise-display-image">
+                            <img id="question-image" src="https://via.placeholder.com/300x200/4e54c8/ffffff?text=A" alt="Imagem da pergunta">
+                        </div>
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- Opções serão inseridas via JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" id="prev-question">
+                            <i class="fas fa-arrow-left"></i> Anterior
+                        </button>
+                        <button class="btn btn-primary" id="next-question">
+                            Próximo <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="quiz-results" id="quiz-results" style="display: none;">
+                        <div class="exercise-display">
+                            <div class="exercise-display-text" style="color: var(--primary); font-size: 3rem;" id="quiz-score">0%</div>
+                            <h3 id="quiz-message">Mensagem de resultado</h3>
+                        </div>
+                        <div class="quiz-stars" id="quiz-stars" style="font-size: 2rem; color: var(--warning); margin: 1rem 0;">
+                            <!-- Estrelas serão inseridas aqui via JavaScript -->
+                        </div>
+                        <div class="actions-container">
+                            <button class="btn btn-primary" id="restart-quiz">
+                                <i class="fas fa-redo"></i> Fazer Novamente
+                            </button>
+                            <button class="btn btn-secondary" id="close-quiz-btn">
+                                <i class="fas fa-times"></i> Fechar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Brincando com a Fala. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados das atividades
+        const activitiesData = {
+            vowels: {
+                title: "Sons das Vogais",
+                description: "Aprenda e pratique a pronúncia das vogais A, E, I, O, U com reconhecimento de voz. Esta atividade ajuda no desenvolvimento da articulação e clareza na fala.",
+                level: "Iniciante",
+                icon: "fas fa-font",
+                color: "#4e54c8",
+                exercises: [
+                    { 
+                        text: "A", 
+                        image: "https://via.placeholder.com/300x200/4e54c8/ffffff?text=A", 
+                        audio: "a.mp3",
+                        instruction: "Pronuncie a vogal A claramente"
+                    },
+                    { 
+                        text: "E", 
+                        image: "https://via.placeholder.com/300x200/8f94fb/ffffff?text=E", 
+                        audio: "e.mp3",
+                        instruction: "Pronuncie a vogal E claramente"
+                    },
+                    { 
+                        text: "I", 
+                        image: "https://via.placeholder.com/300x200/ff6b6b/ffffff?text=I", 
+                        audio: "i.mp3",
+                        instruction: "Pronuncie a vogal I claramente"
+                    },
+                    { 
+                        text: "O", 
+                        image: "https://via.placeholder.com/300x200/4ecdc4/ffffff?text=O", 
+                        audio: "o.mp3",
+                        instruction: "Pronuncie a vogal O claramente"
+                    },
+                    { 
+                        text: "U", 
+                        image: "https://via.placeholder.com/300x200/51cf66/ffffff?text=U", 
+                        audio: "u.mp3",
+                        instruction: "Pronuncie a vogal U claramente"
+                    }
+                ]
+            },
+            animals: {
+                title: "Sons dos Animais",
+                description: "Identifique e imite os sons dos animais para desenvolver a articulação. Esta atividade trabalha a associação entre imagens e sons.",
+                level: "Iniciante",
+                icon: "fas fa-paw",
+                color: "#ff6b6b",
+                exercises: [
+                    { 
+                        text: "Cachorro", 
+                        image: "https://via.placeholder.com/300x200/4e54c8/ffffff?text=Cachorro", 
+                        audio: "cachorro.mp3",
+                        instruction: "Imita o som do cachorro"
+                    },
+                    { 
+                        text: "Gato", 
+                        image: "https://via.placeholder.com/300x200/8f94fb/ffffff?text=Gato", 
+                        audio: "gato.mp3",
+                        instruction: "Imita o som do gato"
+                    },
+                    { 
+                        text: "Vaca", 
+                        image: "https://via.placeholder.com/300x200/ff6b6b/ffffff?text=Vaca", 
+                        audio: "vaca.mp3",
+                        instruction: "Imita o som da vaca"
+                    },
+                    { 
+                        text: "Galinha", 
+                        image: "https://via.placeholder.com/300x200/4ecdc4/ffffff?text=Galinha", 
+                        audio: "galinha.mp3",
+                        instruction: "Imita o som da galinha"
+                    },
+                    { 
+                        text: "Leão", 
+                        image: "https://via.placeholder.com/300x200/51cf66/ffffff?text=Leão", 
+                        audio: "leao.mp3",
+                        instruction: "Imita o som do leão"
+                    }
+                ]
+            },
+            words: {
+                title: "Primeiras Palavras",
+                description: "Pratique palavras simples do cotidiano com auxílio de imagens e sons. Ideal para expandir o vocabulário básico.",
+                level: "Intermediário",
+                icon: "fas fa-book",
+                color: "#4ecdc4",
+                exercises: [
+                    { 
+                        text: "Casa", 
+                        image: "https://via.placeholder.com/300x200/4e54c8/ffffff?text=Casa", 
+                        audio: "casa.mp3",
+                        instruction: "Pronuncie a palavra CASA"
+                    },
+                    { 
+                        text: "Bola", 
+                        image: "https://via.placeholder.com/300x200/8f94fb/ffffff?text=Bola", 
+                        audio: "bola.mp3",
+                        instruction: "Pronuncie a palavra BOLA"
+                    },
+                    { 
+                        text: "Árvore", 
+                        image: "https://via.placeholder.com/300x200/ff6b6b/ffffff?text=Árvore", 
+                        audio: "arvore.mp3",
+                        instruction: "Pronuncie a palavra ÁRVORE"
+                    },
+                    { 
+                        text: "Carro", 
+                        image: "https://via.placeholder.com/300x200/4ecdc4/ffffff?text=Carro", 
+                        audio: "carro.mp3",
+                        instruction: "Pronuncie a palavra CARRO"
+                    },
+                    { 
+                        text: "Sol", 
+                        image: "https://via.placeholder.com/300x200/51cf66/ffffff?text=Sol", 
+                        audio: "sol.mp3",
+                        instruction: "Pronuncie a palavra SOL"
+                    }
+                ]
+            }
+        };
+
+        // Dados do quiz
+        const quizData = {
+            vowels: [
+                {
+                    question: "Qual vogal está representada na imagem?",
+                    image: "https://via.placeholder.com/300x200/4e54c8/ffffff?text=A",
+                    options: ["A", "E", "I", "O"],
+                    correct: 0
+                },
+                {
+                    question: "Qual vogal está representada na imagem?",
+                    image: "https://via.placeholder.com/300x200/8f94fb/ffffff?text=E",
+                    options: ["A", "E", "I", "U"],
+                    correct: 1
+                },
+                {
+                    question: "Qual vogal está representada na imagem?",
+                    image: "https://via.placeholder.com/300x200/ff6b6b/ffffff?text=I",
+                    options: ["A", "E", "I", "O"],
+                    correct: 2
+                },
+                {
+                    question: "Qual vogal está representada na imagem?",
+                    image: "https://via.placeholder.com/300x200/4ecdc4/ffffff?text=O",
+                    options: ["E", "I", "O", "U"],
+                    correct: 2
+                },
+                {
+                    question: "Qual vogal está representada na imagem?",
+                    image: "https://via.placeholder.com/300x200/51cf66/ffffff?text=U",
+                    options: ["A", "E", "O", "U"],
+                    correct: 3
+                }
+            ],
+            animals: [
+                {
+                    question: "Qual animal está na imagem?",
+                    image: "https://via.placeholder.com/300x200/4e54c8/ffffff?text=Cachorro",
+                    options: ["Gato", "Cachorro", "Vaca", "Leão"],
+                    correct: 1
+                },
+                {
+                    question: "Qual animal está na imagem?",
+                    image: "https://via.placeholder.com/300x200/8f94fb/ffffff?text=Gato",
+                    options: ["Gato", "Cachorro", "Galinha", "Leão"],
+                    correct: 0
+                },
+                {
+                    question: "Qual animal está na imagem?",
+                    image: "https://via.placeholder.com/300x200/ff6b6b/ffffff?text=Vaca",
+                    options: ["Gato", "Cachorro", "Vaca", "Leão"],
+                    correct: 2
+                },
+                {
+                    question: "Qual animal está na imagem?",
+                    image: "https://via.placeholder.com/300x200/4ecdc4/ffffff?text=Galinha",
+                    options: ["Gato", "Galinha", "Vaca", "Leão"],
+                    correct: 1
+                },
+                {
+                    question: "Qual animal está na imagem?",
+                    image: "https://via.placeholder.com/300x200/51cf66/ffffff?text=Leão",
+                    options: ["Gato", "Cachorro", "Vaca", "Leão"],
+                    correct: 3
+                }
+            ]
+        };
+
+        // Estado da aplicação
+        let currentActivity = null;
+        let currentExercise = 0;
+        let isRecording = false;
+        let completedExercises = [];
+        let userProgress = {
+            vowels: { completed: 0, correct: 0, total: 5, timeSpent: 0 },
+            animals: { completed: 0, correct: 0, total: 5, timeSpent: 0 },
+            words: { completed: 0, correct: 0, total: 5, timeSpent: 0 }
+        };
+
+        // Estado do quiz
+        let currentQuiz = null;
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let quizScore = 0;
+
+        // Inicialização da página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar dados do usuário
+            loadUserProgress();
+            
+            // Obter parâmetros da URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const activityType = urlParams.get('activity');
+            
+            if (activityType && activitiesData[activityType]) {
+                currentActivity = activityType;
+                loadActivityData();
+            } else {
+                // Redirecionar se a atividade não for encontrada
+                window.location.href = 'atividades.html';
+            }
+
+            // Configurar event listeners
+            setupEventListeners();
+            
+            // Atualizar estado do quiz
+            updateQuizStatus();
+        });
+
+        // Carregar dados do usuário
+        function loadUserProgress() {
+            const savedProgress = localStorage.getItem('brincandoComAFalaProgress');
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+            }
+            
+            // Carregar exercícios concluídos
+            const savedCompleted = localStorage.getItem(`brincandoComAFalaCompleted_${currentActivity}`);
+            if (savedCompleted) {
+                completedExercises = JSON.parse(savedCompleted);
+            }
+        }
+
+        // Salvar progresso do usuário
+        function saveUserProgress() {
+            localStorage.setItem('brincandoComAFalaProgress', JSON.stringify(userProgress));
+            localStorage.setItem(`brincandoComAFalaCompleted_${currentActivity}`, JSON.stringify(completedExercises));
+        }
+
+        // Carregar dados da atividade
+        function loadActivityData() {
+            const activity = activitiesData[currentActivity];
+            
+            // Atualizar elementos da página
+            document.getElementById('activity-title').textContent = activity.title;
+            document.getElementById('activity-description').textContent = activity.description;
+            document.getElementById('activity-level').textContent = `Nível: ${activity.level}`;
+            document.getElementById('breadcrumb-activity').textContent = activity.title;
+            
+            // Atualizar ícone
+            const iconElement = document.getElementById('activity-icon');
+            iconElement.innerHTML = `<i class="${activity.icon}"></i>`;
+            iconElement.style.background = `linear-gradient(135deg, ${activity.color}, ${adjustColor(activity.color, 20)})`;
+            
+            // Carregar exercícios
+            loadExercises();
+            
+            // Atualizar progresso
+            updateProgress();
+        }
+
+        // Ajustar cor para gradiente
+        function adjustColor(color, percent) {
+            // Simples ajuste de cor para demonstração
+            return color; // Em implementação real, ajustaria a cor
+        }
+
+        // Carregar exercícios
+        function loadExercises() {
+            const exercisesGrid = document.getElementById('exercises-grid');
+            const activity = activitiesData[currentActivity];
+            
+            exercisesGrid.innerHTML = '';
+            
+            activity.exercises.forEach((exercise, index) => {
+                const isCompleted = completedExercises.includes(index);
+                const exerciseCard = document.createElement('div');
+                exerciseCard.className = `exercise-card ${isCompleted ? 'completed' : ''}`;
+                exerciseCard.innerHTML = `
+                    <div class="exercise-image" style="background: linear-gradient(135deg, ${activity.color}, ${adjustColor(activity.color, 20)})">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="exercise-text">${exercise.text}</div>
+                    <div class="exercise-status ${isCompleted ? 'completed' : 'pending'}">
+                        ${isCompleted ? 'Concluído' : 'Pendente'}
+                    </div>
+                `;
+                
+                exerciseCard.addEventListener('click', () => startExercise(index));
+                exercisesGrid.appendChild(exerciseCard);
+            });
+        }
+
+        // Atualizar progresso
+        function updateProgress() {
+            const progress = userProgress[currentActivity];
+            const percent = Math.round((progress.completed / progress.total) * 100);
+            
+            // Atualizar elementos de progresso
+            document.getElementById('overall-progress').textContent = `${percent}% Completo`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('completed-exercises').textContent = `${progress.completed}/${progress.total}`;
+            document.getElementById('correct-answers').textContent = progress.total > 0 ? 
+                `${Math.round((progress.correct / progress.completed) * 100)}%` : '0%';
+            document.getElementById('time-spent').textContent = `${progress.timeSpent}min`;
+        }
+
+        // Atualizar status do quiz
+        function updateQuizStatus() {
+            const quizSection = document.getElementById('quiz-section');
+            const quizStatus = document.getElementById('quiz-status');
+            const quizButton = document.getElementById('take-quiz');
+            const quizDescription = document.getElementById('quiz-description');
+            
+            const activityCompleted = completedExercises.length === activitiesData[currentActivity].exercises.length;
+            
+            if (activityCompleted) {
+                // Quiz desbloqueado
+                quizSection.classList.add('unlocked');
+                quizStatus.textContent = "Quiz Desbloqueado!";
+                quizStatus.className = "quiz-status unlocked";
+                quizButton.disabled = false;
+                quizButton.classList.remove('btn-disabled');
+                quizDescription.textContent = "Parabéns! Você completou todos os exercícios. Agora faça o quiz para testar seus conhecimentos!";
+                quizSection.classList.add('pulse');
+            } else {
+                // Quiz bloqueado
+                quizSection.classList.remove('unlocked');
+                quizStatus.textContent = "Quiz Bloqueado";
+                quizStatus.className = "quiz-status locked";
+                quizButton.disabled = true;
+                quizButton.classList.add('btn-disabled');
+                quizDescription.textContent = `Complete todos os ${activitiesData[currentActivity].exercises.length} exercícios para desbloquear o quiz.`;
+                quizSection.classList.remove('pulse');
+            }
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Modal de exercício
+            document.getElementById('start-activity').addEventListener('click', () => startExercise(0));
+            document.getElementById('close-modal').addEventListener('click', closeExerciseModal);
+            document.getElementById('prev-exercise').addEventListener('click', prevExercise);
+            document.getElementById('next-exercise').addEventListener('click', nextExercise);
+            document.getElementById('start-record').addEventListener('click', toggleRecording);
+            document.getElementById('play-example').addEventListener('click', playExample);
+            
+            // Quiz
+            document.getElementById('take-quiz').addEventListener('click', startQuiz);
+            document.getElementById('close-quiz').addEventListener('click', closeQuizModal);
+            document.getElementById('prev-question').addEventListener('click', prevQuestion);
+            document.getElementById('next-question').addEventListener('click', nextQuestion);
+            document.getElementById('restart-quiz').addEventListener('click', restartQuiz);
+            document.getElementById('close-quiz-btn').addEventListener('click', closeQuizModal);
+        }
+
+        // Iniciar exercício
+        function startExercise(index) {
+            currentExercise = index;
+            const activity = activitiesData[currentActivity];
+            const exercise = activity.exercises[currentExercise];
+            
+            // Configurar modal
+            document.getElementById('modal-title').textContent = `${activity.title} - Exercício ${currentExercise + 1}`;
+            document.getElementById('exercise-text').textContent = `Pronuncie: ${exercise.text}`;
+            document.getElementById('exercise-image').src = exercise.image;
+            document.getElementById('exercise-counter').textContent = `Exercício ${currentExercise + 1} de ${activity.exercises.length}`;
+            
+            // Resetar feedback
+            document.getElementById('feedback').style.display = 'none';
+            
+            // Configurar botões de navegação
+            document.getElementById('prev-exercise').disabled = currentExercise === 0;
+            document.getElementById('next-exercise').disabled = currentExercise === activity.exercises.length - 1;
+            
+            // Mostrar modal
+            document.getElementById('exercise-modal').style.display = 'flex';
+        }
+
+        // Fechar modal de exercício
+        function closeExerciseModal() {
+            document.getElementById('exercise-modal').style.display = 'none';
+        }
+
+        // Exercício anterior
+        function prevExercise() {
+            if (currentExercise > 0) {
+                startExercise(currentExercise - 1);
+            }
+        }
+
+        // Próximo exercício
+        function nextExercise() {
+            const activity = activitiesData[currentActivity];
+            
+            if (currentExercise < activity.exercises.length - 1) {
+                startExercise(currentExercise + 1);
+            } else {
+                // Atividade concluída
+                completeActivity();
+            }
+        }
+
+        // Alternar gravação
+        function toggleRecording() {
+            const recordBtn = document.getElementById('start-record');
+            
+            if (isRecording) {
+                // Parar gravação
+                isRecording = false;
+                recordBtn.innerHTML = '<i class="fas fa-microphone"></i> Gravar Pronúncia';
+                recordBtn.classList.remove('recording');
+                
+                // Simular processamento
+                setTimeout(() => {
+                    processRecording();
+                }, 1500);
+            } else {
+                // Iniciar gravação
+                isRecording = true;
+                recordBtn.innerHTML = '<i class="fas fa-stop"></i> Parar Gravação';
+                recordBtn.classList.add('recording');
+                
+                // Resetar feedback
+                document.getElementById('feedback').style.display = 'none';
+            }
+        }
+
+        // Processar gravação (simulação)
+        function processRecording() {
+            const isCorrect = Math.random() > 0.3; // Simulação
+            const feedback = document.getElementById('feedback');
+            
+            if (isCorrect) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = '<i class="fas fa-check-circle"></i> Muito bem! Pronúncia correta.';
+                
+                // Marcar exercício como concluído
+                if (!completedExercises.includes(currentExercise)) {
+                    completedExercises.push(currentExercise);
+                    userProgress[currentActivity].completed++;
+                    userProgress[currentActivity].correct++;
+                    userProgress[currentActivity].timeSpent += 2; // 2 minutos por exercício
+                    
+                    saveUserProgress();
+                    updateProgress();
+                    loadExercises();
+                    updateQuizStatus();
+                }
+            } else {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = '<i class="fas fa-exclamation-circle"></i> Tente novamente. Pronúncia incorreta.';
+            }
+            
+            feedback.style.display = 'block';
+        }
+
+        // Reproduzir exemplo
+        function playExample() {
+            // Em implementação real, reproduziria o áudio
+            alert('Reproduzindo exemplo de áudio...');
+        }
+
+        // Completar atividade
+        function completeActivity() {
+            closeExerciseModal();
+            
+            // Mostrar mensagem de parabéns
+            setTimeout(() => {
+                alert('Parabéns! Você completou todos os exercícios! Agora você pode fazer o quiz para testar seus conhecimentos.');
+                updateQuizStatus();
+            }, 500);
+        }
+
+        // Iniciar quiz
+        function startQuiz() {
+            if (!quizData[currentActivity]) {
+                alert('Quiz para esta atividade ainda não está disponível!');
+                return;
+            }
+            
+            // Verificar se todos os exercícios foram concluídos
+            if (completedExercises.length < activitiesData[currentActivity].exercises.length) {
+                alert('Complete todos os exercícios antes de fazer o quiz!');
+                return;
+            }
+            
+            currentQuiz = currentActivity;
+            currentQuestion = 0;
+            userAnswers = [];
+            quizScore = 0;
+            
+            // Configurar modal do quiz
+            document.getElementById('quiz-title').textContent = `Quiz: ${activitiesData[currentActivity].title}`;
+            
+            // Mostrar primeira pergunta
+            showQuestion();
+            
+            // Mostrar modal do quiz
+            document.getElementById('quiz-modal').style.display = 'flex';
+        }
+
+        // Fechar modal do quiz
+        function closeQuizModal() {
+            document.getElementById('quiz-modal').style.display = 'none';
+        }
+
+        // Mostrar pergunta atual
+        function showQuestion() {
+            const question = quizData[currentQuiz][currentQuestion];
+            
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('question-image').src = question.image;
+            
+            // Atualizar barra de progresso
+            const progressPercent = ((currentQuestion) / quizData[currentQuiz].length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-progress-text').textContent = `${currentQuestion + 1}/${quizData[currentQuiz].length}`;
+            
+            // Limpar opções anteriores
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            // Adicionar novas opções
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'exercise-card';
+                optionElement.style.cursor = 'pointer';
+                optionElement.style.marginBottom = '0.5rem';
+                optionElement.innerHTML = `
+                    <div class="exercise-text">${option}</div>
+                `;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Configurar botões de navegação
+            document.getElementById('prev-question').disabled = currentQuestion === 0;
+            document.getElementById('next-question').style.display = currentQuestion < quizData[currentQuiz].length - 1 ? 'block' : 'none';
+            
+            // Mostrar resultados se for a última pergunta
+            if (currentQuestion === quizData[currentQuiz].length - 1) {
+                document.getElementById('next-question').style.display = 'none';
+            }
+            
+            // Esconder resultados
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-question').style.display = 'block';
+            document.getElementById('quiz-navigation').style.display = 'flex';
+            
+            // Restaurar seleção anterior se existir
+            if (userAnswers[currentQuestion] !== undefined) {
+                const options = document.querySelectorAll('#quiz-options .exercise-card');
+                options[userAnswers[currentQuestion]].style.borderColor = activitiesData[currentActivity].color;
+                options[userAnswers[currentQuestion]].style.backgroundColor = 'rgba(78, 84, 200, 0.1)';
+            }
+        }
+
+        // Selecionar opção no quiz
+        function selectOption(optionIndex) {
+            // Remover seleção anterior
+            document.querySelectorAll('#quiz-options .exercise-card').forEach(option => {
+                option.style.borderColor = '';
+                option.style.backgroundColor = '';
+            });
+            
+            // Adicionar seleção atual
+            const options = document.querySelectorAll('#quiz-options .exercise-card');
+            options[optionIndex].style.borderColor = activitiesData[currentActivity].color;
+            options[optionIndex].style.backgroundColor = 'rgba(78, 84, 200, 0.1)';
+            
+            // Salvar resposta
+            userAnswers[currentQuestion] = optionIndex;
+        }
+
+        // Pergunta anterior
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Próxima pergunta
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert('Por favor, selecione uma resposta antes de continuar.');
+                return;
+            }
+            
+            if (currentQuestion < quizData[currentQuiz].length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        // Mostrar resultados do quiz
+        function showQuizResults() {
+            // Calcular pontuação
+            let correctAnswers = 0;
+            quizData[currentQuiz].forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            quizScore = Math.round((correctAnswers / quizData[currentQuiz].length) * 100);
+            
+            // Atualizar elementos de resultado
+            document.getElementById('quiz-score').textContent = `${quizScore}%`;
+            
+            let message = '';
+            let stars = '';
+            
+            if (quizScore >= 80) {
+                message = 'Excelente! Você dominou este conteúdo!';
+                stars = '★★★★★';
+            } else if (quizScore >= 60) {
+                message = 'Muito bom! Continue praticando!';
+                stars = '★★★★☆';
+            } else if (quizScore >= 40) {
+                message = 'Bom trabalho! Você está no caminho certo!';
+                stars = '★★★☆☆';
+            } else {
+                message = 'Continue praticando! Você vai melhorar!';
+                stars = '★★☆☆☆';
+            }
+            
+            document.getElementById('quiz-message').textContent = message;
+            document.getElementById('quiz-stars').innerHTML = stars;
+            
+            // Mostrar resultados e esconder perguntas
+            document.getElementById('quiz-question').style.display = 'none';
+            document.getElementById('quiz-navigation').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            // Atualizar progresso do usuário
+            if (quizScore >= 60) {
+                userProgress[currentActivity].timeSpent += 5; // 5 minutos para o quiz
+                saveUserProgress();
+                updateProgress();
+            }
+        }
+
+        // Reiniciar quiz
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>

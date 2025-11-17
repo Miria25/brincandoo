@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro da Criança - Brincando com a Fala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="crianca.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            
+            <div class="auth-header">
+                <h1>Cadastro da Criança</h1>
+                <p>Preencha os dados da criança</p>
+            </div>
+
+            <form id="childForm" class="auth-form">
+                <!-- Nome -->
+                <div class="form-group">
+                    <label for="childName">Nome da Criança *</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="childName" name="childName" placeholder="Digite o nome da criança" required>
+                    </div>
+                </div>
+            
+                <!-- Data de Aniversário -->
+                <div class="form-group">
+                    <label for="birthDate">Data de Aniversário *</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="text" id="birthDate" name="birthDate" placeholder="Clique para selecionar a data" readonly required>
+                    </div>
+                </div>
+            
+                <!-- Idade -->
+                <div class="form-group">
+                    <label for="idade">Idade *</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                        <input type="number" id="idade" name="idade" min="1" max="12" placeholder="Digite a idade (1-12)" required>
+                    </div>
+                    <div class="age-indicator">
+                        <div class="age-bar">
+                            <div class="age-fill" id="ageFill"></div>
+                        </div>
+                        <div class="age-labels">
+                            <span>1 ano</span>
+                            <span>12 anos</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Ano Escolar -->
+                <div class="form-group">
+                    <label for="schoolYear">Ano Escolar *</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                        <select id="schoolYear" name="schoolYear" required>
+                            <option value="">Selecione o ano escolar</option>
+                            <option value="educacao-infantil">Educação Infantil</option>
+                            <option value="pre-1">Pré-escola 1</option>
+                            <option value="pre-2">Pré-escola 2</option>
+                            <option value="1-ano">1º Ano Fundamental</option>
+                            <option value="2-ano">2º Ano Fundamental</option>
+                            <option value="3-ano">3º Ano Fundamental</option>
+                            <option value="4-ano">4º Ano Fundamental</option>
+                            <option value="5-ano">5º Ano Fundamental</option>
+                            <option value="6-ano">6º Ano Fundamental</option>
+                            <option value="7-ano">7º Ano Fundamental</option>
+                            <option value="8-ano">8º Ano Fundamental</option>
+                            <option value="9-ano">9º Ano Fundamental</option>
+                        </select>
+                    </div>
+                </div>
+            
+                <!-- Nível de Suporte -->
+                <div class="form-group">
+                    <label for="supportLevel">Nível de Suporte *</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-heart"></i>
+                        <select id="supportLevel" name="supportLevel" required>
+                            <option value="">Selecione o nível</option>
+                            <option value="nivel-1">Nível 1 - Suporte necessário</option>
+                            <option value="nivel-2">Nível 2 - Suporte substancial</option>
+                            <option value="nivel-3">Nível 3 - Suporte muito substancial</option>
+                            <option value="nao-informado">Prefiro não informar</option>
+                        </select>
+                    </div>
+                </div>
+            
+                <!-- Verbal/ Não Verbal -->
+                <div class="form-group">
+                    <label for="verbal">Ele (a) é verbal ou não verbal? *</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-comments"></i>
+                        <select id="verbal" name="verbal" required>
+                            <option value="">Selecione uma das opções</option>
+                            <option value="verbal">Verbal</option>
+                            <option value="nao-verbal">Não Verbal</option>
+                        </select>
+                    </div>
+                </div>
+            
+                <!-- Foto da Criança -->
+                <div class="form-group full-width">
+                    <label>Foto da Criança</label>
+                    <div class="avatar-section">
+                        <div class="avatar-preview">
+                            <img id="avatarPreview" src="" alt="Preview da foto">
+                            <div id="noAvatar" class="no-avatar">
+                                <i class="fas fa-user"></i>
+                                <span>Nenhuma foto selecionada</span>
+                            </div>
+                        </div>
+                        
+                        <div class="avatar-options">
+                            <button type="button" id="takePhoto" class="avatar-btn">
+                                <i class="fas fa-camera"></i> Tirar Foto
+                            </button>
+                            <button type="button" id="choosePhoto" class="avatar-btn">
+                                <i class="fas fa-images"></i> Galeria
+                            </button>
+                            <button type="button" id="chooseAvatar" class="avatar-btn">
+                                <i class="fas fa-smile"></i> Escolher Avatar
+                            </button>
+                            <button type="button" id="removePhoto" class="avatar-btn remove">
+                                <i class="fas fa-trash"></i> Remover
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Botões -->
+                <div class="form-buttons">
+                    <button type="button" id="backBtn" class="btn btn-secondary">Voltar</button>
+                    <button type="submit" class="btn btn-primary">Concluir Cadastro</button>
+                </div>
+            </form>
+
+    <!-- Modal para Calendário SIMPLIFICADO -->
+    <div id="calendarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Selecione a Data de Aniversário</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <div class="month-year-selector">
+                            <select id="monthSelect" class="calendar-select">
+                                <option value="0">Janeiro</option>
+                                <option value="1">Fevereiro</option>
+                                <option value="2">Março</option>
+                                <option value="3">Abril</option>
+                                <option value="4">Maio</option>
+                                <option value="5">Junho</option>
+                                <option value="6">Julho</option>
+                                <option value="7">Agosto</option>
+                                <option value="8">Setembro</option>
+                                <option value="9">Outubro</option>
+                                <option value="10">Novembro</option>
+                                <option value="11">Dezembro</option>
+                            </select>
+                            <select id="yearSelect" class="calendar-select">
+                                <!-- Os anos serão preenchidos via JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>Dom</div>
+                        <div>Seg</div>
+                        <div>Ter</div>
+                        <div>Qua</div>
+                        <div>Qui</div>
+                        <div>Sex</div>
+                        <div>Sáb</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- Dias serão gerados via JavaScript -->
+                    </div>
+                    <div class="calendar-controls">
+                        <button id="confirmDate" class="btn btn-success">
+                            <i class="fas fa-check"></i> Confirmar Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Câmera -->
+    <div id="cameraModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tirar Foto</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <video id="video" autoplay></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button id="captureBtn" class="btn btn-primary">Capturar Foto</button>
+                    <button id="retakeBtn" class="btn btn-secondary" style="display: none;">Tirar Outra</button>
+                    <button id="confirmPhotoBtn" class="btn btn-success" style="display: none;">
+                        <i class="fas fa-check"></i> Usar Esta Foto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Galeria -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Escolher da Galeria</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="gallery-options">
+                    <button type="button" id="uploadPhoto" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Fazer Upload
+                    </button>
+                    <div class="sample-gallery">
+                        <h4>Ou escolha uma imagem da galeria:</h4>
+                        <div class="gallery-images">
+                            <div class="gallery-item" data-src="galeria/imagem1.jpg">
+                                <img src="galeria/imagem1.jpg" alt="Imagem 1" onerror="this.style.display='none'">
+                            </div>
+                            <div class="gallery-item" data-src="galeria/imagem2.jpg">
+                                <img src="galeria/imagem2.jpg" alt="Imagem 2" onerror="this.style.display='none'">
+                            </div>
+                            <div class="gallery-item" data-src="galeria/imagem3.jpg">
+                                <img src="galeria/imagem3.jpg" alt="Imagem 3" onerror="this.style.display='none'">
+                            </div>
+                            <div class="gallery-item" data-src="galeria/imagem4.jpg">
+                                <img src="galeria/imagem4.jpg" alt="Imagem 4" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="selection-confirm" style="display: none;">
+                        <button id="confirmGalleryBtn" class="btn btn-success">
+                            <i class="fas fa-check"></i> Usar Esta Imagem
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Avatares -->
+    <div id="avatarModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3>Escolha um Avatar</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-gallery">
+                    <h4>Selecione um dos bichinhos abaixo:</h4>
+                    <div class="avatar-grid">
+                        <div class="avatar-item" data-src="avatares/bicho 1.png">
+                            <img src="avatares/bicho 1.png" alt="Avatar 1" onerror="this.style.display='none'">
+                            <span class="avatar-name">Lodoso</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 2.png">
+                            <img src="avatares/bicho 2.png" alt="Avatar 2" onerror="this.style.display='none'">
+                            <span class="avatar-name">Doutor Octopus</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 3.png">
+                            <img src="avatares/bicho 3.png" alt="Avatar 3" onerror="this.style.display='none'">
+                            <span class="avatar-name">Luminus</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 4.png">
+                            <img src="avatares/bicho 4.png" alt="Avatar 4" onerror="this.style.display='none'">
+                            <span class="avatar-name">Redemoinho</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 5.png">
+                            <img src="avatares/bicho 5.png" alt="Avatar 5" onerror="this.style.display='none'">
+                            <span class="avatar-name">Bolinho</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 6.png">
+                            <img src="avatares/bicho 6.png" alt="Avatar 6" onerror="this.style.display='none'">
+                            <span class="avatar-name">Teco</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 7.png">
+                            <img src="avatares/bicho 7.png" alt="Avatar 7" onerror="this.style.display='none'">
+                            <span class="avatar-name">Neblinha</span>
+                        </div>
+                        <div class="avatar-item" data-src="avatares/bicho 8.png">
+                            <img src="avatares/bicho 8.png" alt="Avatar 8" onerror="this.style.display='none'">
+                            <span class="avatar-name">Zunido</span>
+                        </div>
+                    </div>
+                    <div class="selection-confirm" style="display: none;">
+                        <button id="confirmAvatarBtn" class="btn btn-success">
+                            <i class="fas fa-check"></i> Usar Este Avatar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="crianca.js"></script>
+</body>
+</html>

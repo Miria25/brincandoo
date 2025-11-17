@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sons das Vogais - Exercício I - Brincando com a Fala</title>
+
+  <!-- Ícones e fontes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Poetsen+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul-escuro: #437889;
+      --azul-claro: #A7D7E6;
+      --cinza-fundo: #f3f8fa;
+      --verde: #4CAF50;
+      --laranja: #FF9800;
+      --vermelho: #f44336;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--cinza-fundo);
+      color: #2c3e50;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ======= CABEÇALHO ======= */
+    header {
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-bottom: 3px solid #e6f1f5;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--azul-escuro);
+      font-size: 1.6rem;
+      font-family: "Poetsen One", sans-serif;
+    }
+
+    .logo img {
+      width: 42px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--azul-escuro);
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: linear-gradient(90deg, var(--azul-claro), #d8eef6);
+      color: var(--azul-escuro);
+      box-shadow: 0 2px 8px rgba(67,120,137,0.2);
+    }
+
+    /* ======= CONTEÚDO PRINCIPAL ======= */
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 30px;
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    h1 {
+      font-family: "Poetsen One", sans-serif;
+      font-size: 2.4rem;
+      color: var(--azul-escuro);
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--azul-claro), #d8eef6);
+      color: var(--azul-escuro);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: 0.3s;
+      box-shadow: 0 2px 8px rgba(67,120,137,0.2);
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(67,120,137,0.3);
+    }
+
+    /* ======= CARD DO EXERCÍCIO ======= */
+    .exercise-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+
+    .exercise-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .exercise-title {
+      font-size: 1.8rem;
+      color: var(--azul-escuro);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .exercise-subtitle {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    .pronunciation-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .letter-large {
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--azul-escuro);
+      margin: 20px 0;
+    }
+
+    .instruction {
+      background-color: #f0f7fa;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .instruction h3 {
+      color: var(--azul-escuro);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .instruction p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ======= BOTÕES DE AÇÃO ======= */
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .action-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .record-button {
+      background: linear-gradient(135deg, var(--azul-escuro), #5a9aab);
+      color: white;
+    }
+
+    .record-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(67,120,137,0.3);
+    }
+
+    .record-button.recording {
+      background: linear-gradient(135deg, var(--vermelho), #ef5350);
+      animation: pulse 1.5s infinite;
+    }
+
+    .example-button {
+      background: #f0f0f0;
+      color: #555;
+    }
+
+    .example-button:hover {
+      background: #e0e0e0;
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* ======= FEEDBACK ======= */
+    .feedback {
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback.correct {
+      background-color: #e8f5e9;
+      color: var(--verde);
+      border: 1px solid #c8e6c9;
+    }
+
+    .feedback.incorrect {
+      background-color: #ffebee;
+      color: var(--vermelho);
+      border: 1px solid #ffcdd2;
+    }
+
+    /* ======= NAVEGAÇÃO ======= */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e6f1f5;
+    }
+
+    .nav-button {
+      background: none;
+      border: none;
+      color: var(--azul-escuro);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-button:hover {
+      background-color: #f0f7fa;
+    }
+
+    .nav-button:disabled {
+      color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .nav-button:disabled:hover {
+      background: none;
+    }
+
+    .progress-info {
+      text-align: center;
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* ======= RODAPÉ ======= */
+    footer {
+      background-color: var(--azul-claro);
+      text-align: center;
+      padding: 20px;
+      font-size: 1rem;
+      color: var(--azul-escuro);
+      margin-top: 60px;
+      font-weight: 500;
+    }
+
+    /* ======= RESPONSIVIDADE ======= */
+    @media (max-width: 900px) {
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      header {
+        padding: 15px 30px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .exercise-card {
+        padding: 25px;
+      }
+
+      .letter-large {
+        font-size: 4rem;
+      }
+
+      .navigation {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ======= CABEÇALHO ======= -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      Brincando com a Fala
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+        <li><a href="atividades.html" class="active"><i class="fas fa-gamepad"></i> Atividades</a></li>
+        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Progresso</a></li>
+        <li><a href="perfil.html"><i class="fas fa-user"></i> Perfil</a></li>
+        <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======= CONTEÚDO PRINCIPAL ======= -->
+  <main>
+    <div class="page-header">
+      <h1>Sons das Vogais</h1>
+      <a href="alfabeto.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Voltar para Vogais
+      </a>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header">
+        <h2 class="exercise-title">Sons das Vogais – Exercício I</h2>
+        <p class="exercise-subtitle">Pratique a pronúncia da vogal A</p>
+      </div>
+
+      <div class="pronunciation-section">
+        <div class="letter-large" id="currentLetter">A</div>
+        <p><strong id="pronunciationText">Pronuncie: A</strong></p>
+      </div>
+
+      <div class="instruction">
+        <h3>Instruções:</h3>
+        <p>Clique em "Gravar Pronúncia" e fale claramente a letra mostrada acima. Em seguida, o sistema irá verificar se sua pronúncia está correta.</p>
+      </div>
+
+      <div class="action-buttons">
+        <button class="action-button record-button" id="recordButton">
+          <i class="fas fa-microphone"></i> Gravar Pronúncia
+        </button>
+        
+        <button class="action-button example-button" id="exampleButton">
+          <i class="fas fa-volume-up"></i> Ouvir Exemplo
+        </button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="navigation">
+        <button class="nav-button" id="prevButton" disabled>
+          <i class="fas fa-arrow-left"></i> Anterior
+        </button>
+        
+        <div class="progress-info" id="progressInfo">
+          Exercício 1 de 5
+        </div>
+        
+        <button class="nav-button" id="nextButton" disabled>
+          Próxima <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Brincando com a Fala. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const recordButton = document.getElementById('recordButton');
+      const exampleButton = document.getElementById('exampleButton');
+      const feedback = document.getElementById('feedback');
+      const prevButton = document.getElementById('prevButton');
+      const nextButton = document.getElementById('nextButton');
+      const currentLetter = document.getElementById('currentLetter');
+      const pronunciationText = document.getElementById('pronunciationText');
+      const progressInfo = document.getElementById('progressInfo');
+      
+      let isRecording = false;
+      let mediaRecorder;
+      let audioChunks = [];
+      let currentExercise = 1;
+      const totalExercises = 5;
+      
+      // Exercícios das vogais
+      const exercises = [
+        { letter: 'A', word: 'Abacaxi' },
+        { letter: 'E', word: 'Elefante' },
+        { letter: 'I', word: 'Igreja' },
+        { letter: 'O', word: 'Ovo' },
+        { letter: 'U', word: 'Uva' }
+      ];
+      
+      // Atualizar exercício atual
+      function updateExercise() {
+        currentLetter.textContent = exercises[currentExercise-1].letter;
+        pronunciationText.textContent = `Pronuncie: ${exercises[currentExercise-1].letter}`;
+        progressInfo.textContent = `Exercício ${currentExercise} de ${totalExercises}`;
+        
+        // Atualizar estado dos botões de navegação
+        prevButton.disabled = currentExercise === 1;
+        
+        // Verificar se o exercício atual está concluído
+        const isCompleted = localStorage.getItem(`exercise-${currentExercise}`) === 'completed';
+        nextButton.disabled = !isCompleted && currentExercise < totalExercises;
+        
+        // Resetar feedback
+        feedback.style.display = 'none';
+        recordButton.innerHTML = '<i class="fas fa-microphone"></i> Gravar Pronúncia';
+        recordButton.classList.remove('recording');
+      }
+      
+      // Reproduzir exemplo de áudio
+      exampleButton.addEventListener('click', function() {
+        const utterance = new SpeechSynthesisUtterance(exercises[currentExercise-1].letter);
+        utterance.lang = 'pt-BR';
+        utterance.rate = 0.8;
+        speechSynthesis.speak(utterance);
+      });
+      
+      // Iniciar/parar gravação
+      recordButton.addEventListener('click', async function() {
+        if (!isRecording) {
+          try {
+            // Solicitar permissão para usar o microfone
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            
+            mediaRecorder.ondataavailable = event => {
+              audioChunks.push(event.data);
+            };
+            
+            mediaRecorder.onstop = () => {
+              // Criar um blob com o áudio gravado
+              const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+              
+              // Criar URL para o áudio (para possível reprodução)
+              const audioUrl = URL.createObjectURL(audioBlob);
+              
+              // Simular análise de pronúncia
+              setTimeout(() => {
+                // Em um sistema real, aqui você enviaria o áudio para uma API de análise
+                // Por enquanto, vamos simular uma verificação
+                const isCorrect = Math.random() > 0.3; // 70% de chance de estar correto
+                
+                if (isCorrect) {
+                  feedback.textContent = 'Parabéns! Pronúncia correta.';
+                  feedback.className = 'feedback correct';
+                  feedback.style.display = 'block';
+                  
+                  // Marcar exercício como concluído
+                  localStorage.setItem(`exercise-${currentExercise}`, 'completed');
+                  nextButton.disabled = false;
+                } else {
+                  feedback.textContent = 'Tente novamente. Preste atenção na pronúncia.';
+                  feedback.className = 'feedback incorrect';
+                  feedback.style.display = 'block';
+                }
+              }, 1500);
+            };
+            
+            // Iniciar gravação
+            mediaRecorder.start();
+            isRecording = true;
+            recordButton.innerHTML = '<i class="fas fa-stop"></i> Parar Gravação';
+            recordButton.classList.add('recording');
+            feedback.style.display = 'none';
+            
+          } catch (error) {
+            console.error('Erro ao acessar o microfone:', error);
+            alert('Não foi possível acessar o microfone. Verifique as permissões do navegador.');
+          }
+        } else {
+          // Parar gravação
+          mediaRecorder.stop();
+          isRecording = false;
+          recordButton.innerHTML = '<i class="fas fa-microphone"></i> Gravar Pronúncia';
+          recordButton.classList.remove('recording');
+          
+          // Parar todas as tracks do stream
+          mediaRecorder.stream.getTracks().forEach(track => track.stop());
+        }
+      });
+      
+      // Navegação entre exercícios
+      prevButton.addEventListener('click', function() {
+        if (currentExercise > 1) {
+          currentExercise--;
+          updateExercise();
+        }
+      });
+      
+      nextButton.addEventListener('click', function() {
+        if (currentExercise < totalExercises) {
+          currentExercise++;
+          updateExercise();
+        } else {
+          // Todos os exercícios concluídos
+          alert('Parabéns! Você completou todos os exercícios de vogais!');
+          window.location.href = 'alfabeto.html';
+        }
+      });
+      
+      // Verificar se o primeiro exercício já foi concluído
+      const isFirstCompleted = localStorage.getItem('exercise-1') === 'completed';
+      if (isFirstCompleted) {
+        nextButton.disabled = false;
+      }
+      
+      // Logout
+      document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        if (confirm('Tem certeza que deseja sair?')) {
+          window.location.href = 'login.html';
+        }
+      });
+      
+      // Inicializar o exercício
+      updateExercise();
+    });
+  </script>
+</body>
+</html>

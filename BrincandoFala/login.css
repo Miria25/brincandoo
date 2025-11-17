@@ -1,0 +1,711 @@
+/* ===== RESET E CONFIGURAÇÕES GLOBAIS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2498B5;
+    --primary-light: #5a94a5;
+    --secondary: #ff9f43;
+    --accent: #54b6a9;
+    --success: #51cf66;
+    --warning: #ffd43b;
+    --danger: #ff6b6b;
+    --text: #2d3748;
+    --text-light: #718096;
+    --background: #A7D7E6;
+    --white: #ffffff;
+    --gray: #e2e8f0;
+    --gray-dark: #a0aec0;
+    --border-radius: 16px;
+    --border-radius-lg: 20px;
+    --border-radius-sm: 12px;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.15);
+    --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+    --gradient-secondary: linear-gradient(135deg, var(--secondary), #ffb74d);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== ESTILOS DA PÁGINA DE AUTENTICAÇÃO ===== */
+.auth-body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    position: relative;
+    padding: 20px;
+}
+
+/* Elementos decorativos de fundo */
+.auth-body::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(67, 120, 137, 0.1);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+.auth-body::after {
+    content: '';
+    position: fixed;
+    bottom: -15%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: rgba(67, 120, 137, 0.08);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease;
+    margin: auto;
+}
+
+.auth-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--primary);
+}
+
+/* ===== CABEÇALHO DO AUTH ===== */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-logo img {
+    max-width: 100%;
+    height: auto;
+}
+
+.auth-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-header p {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== SCROLLBAR PERSONALIZADA ===== */
+.auth-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.auth-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+
+.auth-body::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: var(--transition);
+}
+
+.auth-body::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+    border: 1px solid transparent;
+}
+
+.auth-body::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ===== FORMULÁRIO ===== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 400;
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 1.25rem;
+    color: var(--text-light);
+    font-size: 1rem;
+    z-index: 1;
+    transition: var(--transition);
+}
+
+.input-with-icon input,
+.input-with-icon select {
+    width: 100%;
+    padding: 0.875rem 1.25rem 0.875rem 3rem;
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    background: var(--white);
+    transition: var(--transition);
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    height: 52px;
+}
+
+.input-with-icon select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23718096'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.25rem center;
+    background-size: 0.9rem;
+}
+
+.input-with-icon input:focus,
+.input-with-icon select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 120, 137, 0.15);
+    transform: translateY(-1px);
+}
+
+.input-with-icon input:focus + i,
+.input-with-icon select:focus + i {
+    color: var(--primary);
+    transform: scale(1.1);
+}
+
+/* ===== OPÇÕES DO FORMULÁRIO ===== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0 1.25rem;
+}
+
+/* Checkbox personalizado */
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    user-select: none;
+    line-height: 1.4;
+    font-family: 'Poppins', sans-serif;
+}
+
+.checkbox-container input {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--gray);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.checkmark::after {
+    content: '\f00c';
+    font-family: 'Poppins';
+    font-weight: 900;
+    font-size: 0.7rem;
+    color: var(--white);
+    opacity: 0;
+    transition: var(--transition);
+    transform: scale(0.8);
+}
+
+.checkbox-container input:checked + .checkmark {
+    background: var(--gradient);
+    border-color: transparent;
+    transform: scale(1.05);
+}
+
+.checkbox-container input:checked + .checkmark::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.checkbox-container a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 400;
+    transition: var(--transition);
+    border-radius: 3px;
+    padding: 0.1rem 0.2rem;
+}
+
+.checkbox-container a:hover {
+    color: var(--primary-light);
+    background: rgba(67, 120, 137, 0.1);
+    text-decoration: none;
+}
+
+/* ===== LINK ESQUECI SENHA ===== */
+.forgot-password {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: var(--transition);
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+}
+
+.forgot-password:hover {
+    color: var(--primary-light);
+    background: rgba(67, 120, 137, 0.1);
+    text-decoration: none;
+}
+
+/* ===== CHECKBOX COM TERMOS INTEGRADO ===== */
+.checkbox-container.with-terms {
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: rgba(67, 120, 137, 0.04);
+    border-radius: var(--border-radius-sm);
+    border: 1.5px solid var(--gray);
+    transition: var(--transition);
+    margin: 0.75rem 0;
+}
+
+.checkbox-container.with-terms:hover {
+    background: rgba(67, 120, 137, 0.08);
+    border-color: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.checkbox-container.with-terms .terms-agreement {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    text-align: left;
+    flex: 1;
+}
+
+.checkbox-container.with-terms .terms-agreement h4 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-left: 0.5rem;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+}
+
+.checkbox-container.with-terms .terms-agreement a {
+    font-weight: 400;
+    padding: 0.15rem 0.3rem;
+    margin: 0 0.1rem;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.checkbox-container.with-terms .terms-agreement a:hover {
+    background: rgba(67, 120, 137, 0.15);
+    transform: translateY(-1px);
+}
+
+.checkbox-container.with-terms .checkmark {
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.checkbox-container.with-terms .checkmark::after {
+    font-size: 0.75rem;
+}
+
+/* Estado quando checked */
+.checkbox-container.with-terms input:checked ~ .terms-agreement h4 {
+    color: var(--primary);
+    font-weight: 400;
+}
+
+.checkbox-container.with-terms input:checked + .checkmark {
+    transform: scale(1.1);
+}
+
+/* ===== BOTÕES ===== */
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(67, 120, 137, 0.3);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 52px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(67, 120, 137, 0.4);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ===== RODAPÉ DO AUTH ===== */
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray);
+}
+
+.auth-footer p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 400;
+    transition: var(--transition);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-footer a:hover {
+    color: var(--primary-light);
+    background: rgba(67, 120, 137, 0.1);
+    text-decoration: none;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+/* ===== EFEITOS DE FOCO ===== */
+.form-group:focus-within label {
+    color: var(--primary);
+}
+
+/* ===== VALIDAÇÃO DE FORMULÁRIO ===== */
+.input-with-icon input:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: var(--danger);
+}
+
+.input-with-icon input:valid:not(:focus):not(:placeholder-shown) {
+    border-color: var(--success);
+}
+
+.password-strength {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.5rem;
+    border-radius: var(--border-radius-sm);
+    background: var(--background);
+}
+
+.strength-weak {
+    color: var(--danger);
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.strength-medium {
+    color: var(--warning);
+    background: rgba(255, 212, 59, 0.1);
+}
+
+.strength-strong {
+    color: var(--success);
+    background: rgba(81, 207, 102, 0.1);
+}
+
+/* ===== LOADING NO BOTÃO ===== */
+.btn-primary.loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-primary.loading::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--white);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== INDICADOR DE SENHA ===== */
+.password-match {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    display: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.password-match.valid {
+    color: var(--success);
+    background: rgba(81, 207, 102, 0.1);
+    display: block;
+}
+
+.password-match.invalid {
+    color: var(--danger);
+    background: rgba(255, 107, 107, 0.1);
+    display: block;
+}
+
+/* ===== MENSAGENS DE ERRO ===== */
+.error-message {
+    color: var(--danger);
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: none;
+    padding: 0.25rem 0.5rem;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 4px;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.form-group.error .input-with-icon input,
+.form-group.error .input-with-icon select {
+    border-color: var(--danger);
+}
+
+.form-group.error .input-with-icon i {
+    color: var(--danger);
+}
+
+@media (max-width: 768px) {
+    .auth-body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+    
+    .auth-card {
+        padding: 2rem 1.5rem;
+        border-radius: var(--border-radius);
+    }
+    
+    .auth-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .auth-logo {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .checkbox-container.with-terms {
+        padding: 1rem;
+    }
+    
+    .input-with-icon input,
+    .input-with-icon select {
+        height: 48px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-primary {
+        height: 48px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-body {
+        padding: 10px;
+    }
+    
+    .auth-card {
+        padding: 1.5rem 1.25rem;
+    }
+    
+    .auth-header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .auth-header p {
+        font-size: 0.9rem;
+    }
+    
+    .auth-logo {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1rem;
+    }
+    
+    .input-with-icon input,
+    .input-with-icon select {
+        padding: 0.75rem 1rem 0.75rem 2.75rem;
+        height: 46px;
+        font-size: 0.85rem;
+    }
+    
+    .input-with-icon i {
+        left: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .checkbox-container.with-terms {
+        padding: 0.875rem;
+    }
+    
+    .checkbox-container.with-terms .terms-agreement h4 {
+        font-size: 0.85rem;
+    }
+    
+    .btn-primary {
+        padding: 0.75rem 1.5rem;
+        height: 46px;
+        font-size: 0.9rem;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .forgot-password {
+        margin-top: 0;
+        align-self: flex-end;
+    }
+}

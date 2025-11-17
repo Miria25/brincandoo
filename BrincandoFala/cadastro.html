@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Brincando com a Fala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cadastro.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="logo.png" alt="Brincando com a Fala" class="auth-logo">
+                <h1>Criar Conta</h1>
+                <p>Cadastre-se para começar a usar</p>
+            </div>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="fullname">Nome Completo</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullname" name="fullname" placeholder="Seu nome completo" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <div class="input-with-icon has-toggle">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Sua senha" required>
+                        <button type="button" class="password-toggle" id="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Indicador de força da senha -->
+                    <div class="password-strength-bar">
+                        <div class="password-strength-fill" id="password-strength-fill"></div>
+                    </div>
+                    <div class="password-strength-text" id="password-strength-text"></div>
+                    
+                    <!-- Requisitos da senha -->
+                    <div class="password-requirements">
+                        <div class="requirement" id="req-length">
+                            <i class="fas fa-times"></i>
+                            <span>Pelo menos 8 caracteres</span>
+                        </div>
+                        <div class="requirement" id="req-uppercase">
+                            <i class="fas fa-times"></i>
+                            <span>Pelo menos uma letra maiúscula</span>
+                        </div>
+                        <div class="requirement" id="req-lowercase">
+                            <i class="fas fa-times"></i>
+                            <span>Pelo menos uma letra minúscula</span>
+                        </div>
+                        <div class="requirement" id="req-number">
+                            <i class="fas fa-times"></i>
+                            <span>Pelo menos um número</span>
+                        </div>
+                        <div class="requirement" id="req-special">
+                            <i class="fas fa-times"></i>
+                            <span>Pelo menos um caractere especial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirmar Senha</label>
+                    <div class="input-with-icon has-toggle">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirme sua senha" required>
+                        <button type="button" class="password-toggle" id="toggle-confirm-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-match-indicator" id="password-match-indicator"></div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container with-terms">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        <div class="terms-agreement">
+                            <h4>Concordo com os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a></h4>
+                        </div>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i>
+                    Cadastrar
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('register-form');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const togglePassword = document.getElementById('toggle-password');
+            const toggleConfirmPassword = document.getElementById('toggle-confirm-password');
+            const passwordMatchIndicator = document.getElementById('password-match-indicator');
+            
+            // Elementos para validação de força da senha
+            const passwordStrengthFill = document.getElementById('password-strength-fill');
+            const passwordStrengthText = document.getElementById('password-strength-text');
+            const reqLength = document.getElementById('req-length');
+            const reqUppercase = document.getElementById('req-uppercase');
+            const reqLowercase = document.getElementById('req-lowercase');
+            const reqNumber = document.getElementById('req-number');
+            const reqSpecial = document.getElementById('req-special');
+
+            // Função para verificar a força da senha
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                
+                // Verificar comprimento
+                if (password.length >= 8) {
+                    strength += 20;
+                    reqLength.classList.remove('invalid');
+                    reqLength.classList.add('valid');
+                    reqLength.querySelector('i').className = 'fas fa-check';
+                } else {
+                    reqLength.classList.remove('valid');
+                    reqLength.classList.add('invalid');
+                    reqLength.querySelector('i').className = 'fas fa-times';
+                }
+                
+                // Verificar letras maiúsculas
+                if (/[A-Z]/.test(password)) {
+                    strength += 20;
+                    reqUppercase.classList.remove('invalid');
+                    reqUppercase.classList.add('valid');
+                    reqUppercase.querySelector('i').className = 'fas fa-check';
+                } else {
+                    reqUppercase.classList.remove('valid');
+                    reqUppercase.classList.add('invalid');
+                    reqUppercase.querySelector('i').className = 'fas fa-times';
+                }
+                
+                // Verificar letras minúsculas
+                if (/[a-z]/.test(password)) {
+                    strength += 20;
+                    reqLowercase.classList.remove('invalid');
+                    reqLowercase.classList.add('valid');
+                    reqLowercase.querySelector('i').className = 'fas fa-check';
+                } else {
+                    reqLowercase.classList.remove('valid');
+                    reqLowercase.classList.add('invalid');
+                    reqLowercase.querySelector('i').className = 'fas fa-times';
+                }
+                
+                // Verificar números
+                if (/[0-9]/.test(password)) {
+                    strength += 20;
+                    reqNumber.classList.remove('invalid');
+                    reqNumber.classList.add('valid');
+                    reqNumber.querySelector('i').className = 'fas fa-check';
+                } else {
+                    reqNumber.classList.remove('valid');
+                    reqNumber.classList.add('invalid');
+                    reqNumber.querySelector('i').className = 'fas fa-times';
+                }
+                
+                // Verificar caracteres especiais
+                if (/[!@#$%&*+\-_]/.test(password)) {
+                    strength += 20;
+                    reqSpecial.classList.remove('invalid');
+                    reqSpecial.classList.add('valid');
+                    reqSpecial.querySelector('i').className = 'fas fa-check';
+                } else {
+                    reqSpecial.classList.remove('valid');
+                    reqSpecial.classList.add('invalid');
+                    reqSpecial.querySelector('i').className = 'fas fa-times';
+                }
+                
+                // Atualizar a barra de força
+                passwordStrengthFill.style.width = strength + '%';
+                
+                // Atualizar a cor e texto baseado na força
+                if (strength < 40) {
+                    passwordStrengthFill.style.backgroundColor = 'var(--danger)';
+                    passwordStrengthText.textContent = 'Senha fraca';
+                    passwordStrengthText.style.color = 'var(--danger)';
+                } else if (strength < 80) {
+                    passwordStrengthFill.style.backgroundColor = 'var(--warning)';
+                    passwordStrengthText.textContent = 'Senha média';
+                    passwordStrengthText.style.color = 'var(--warning)';
+                } else {
+                    passwordStrengthFill.style.backgroundColor = 'var(--success)';
+                    passwordStrengthText.textContent = 'Senha forte';
+                    passwordStrengthText.style.color = 'var(--success)';
+                }
+                
+                return strength;
+            }
+            
+            // Verificar se as senhas coincidem
+            function checkPasswordMatch() {
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                
+                if (confirmPassword === '') {
+                    passwordMatchIndicator.textContent = '';
+                    passwordMatchIndicator.className = 'password-match-indicator';
+                    return;
+                }
+                
+                if (password === confirmPassword) {
+                    passwordMatchIndicator.textContent = '✓ As senhas coincidem';
+                    passwordMatchIndicator.className = 'password-match-indicator valid';
+                } else {
+                    passwordMatchIndicator.textContent = '✗ As senhas não coincidem';
+                    passwordMatchIndicator.className = 'password-match-indicator invalid';
+                }
+            }
+            
+            // Event listeners
+            passwordInput.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+                checkPasswordMatch();
+            });
+            
+            confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+            
+            // Funcionalidade para mostrar/ocultar senha
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+            
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+            
+            // Validação do formulário
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const passwordStrength = checkPasswordStrength(password);
+                
+                // Verificar se as senhas coincidem
+                if (password !== confirmPassword) {
+                    passwordMatchIndicator.textContent = '✗ As senhas não coincidem';
+                    passwordMatchIndicator.className = 'password-match-indicator invalid';
+                    alert('As senhas não coincidem!');
+                    return;
+                }
+                
+                // Verificar se a senha é forte o suficiente
+                if (passwordStrength < 80) {
+                    alert('Por favor, crie uma senha mais forte. Sua senha deve atender a todos os requisitos listados.');
+                    return;
+                }
+                
+                // Verificar se os termos foram aceitos
+                if (!document.getElementById('terms').checked) {
+                    alert('Você precisa aceitar os Termos de Uso e Política de Privacidade para continuar.');
+                    return;
+                }
+                
+                // Simulação de cadastro bem-sucedido
+                const button = document.querySelector('.btn-primary');
+                button.classList.add('loading');
+                
+                setTimeout(() => {
+                    button.classList.remove('loading');
+                    alert('Cadastro realizado com sucesso! Redirecionando para cadastro da criança...');
+                    // REDIRECIONAMENTO PARA criança.html
+                    window.location.href = 'crianca.html';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

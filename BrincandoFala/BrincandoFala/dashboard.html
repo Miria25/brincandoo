@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progresso - Brincando com a Fala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Brincando com a Fala" class="logo">
+                    <h1>Brincando com a Fala</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="atividades.html"><i class="fas fa-gamepad"></i> Atividades</a></li>
+                        <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Progresso</a></li>
+                        <li><a href="perfil.html"><i class="fas fa-user"></i> Perfil</a></li>
+                        <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div class="dashboard-header">
+                <h2>Progresso de <span id="user-name">Maria</span></h2>
+                <div class="date-filter">
+                    <select id="time-range">
+                        <option value="7">Últimos 7 dias</option>
+                        <option value="30" selected>Últimos 30 dias</option>
+                        <option value="90">Últimos 3 meses</option>
+                        <option value="365">Último ano</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" id="card-atividades">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Atividades Concluídas</h3>
+                        <span class="stat-number">24</span>
+                        <span class="stat-change positive">+12%</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="card-pontuacao">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h3>Pontuação Média</h3>
+                        <span class="stat-number">87%</span>
+                        <span class="stat-change positive">+5%</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="card-tempo">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Tempo de Uso</h3>
+                        <span class="stat-number">12h</span>
+                        <span class="stat-change positive">+2h</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="card-dias">
+                    <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="stat-info">
+                        <h3>Dias Ativos</h3>
+                        <span class="stat-number">18</span>
+                        <span class="stat-change positive">+3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>Progresso por Categoria</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Evolução Semanal</h3>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activities">
+                <h3>Atividades Recentes</h3>
+                <div class="activities-list">
+                    <div class="activity-item success">
+                        <div class="activity-icon"><i class="fas fa-check"></i></div>
+                        <div class="activity-info">
+                            <h4>Reconhecimento de Vogais</h4>
+                            <p>Concluída com 95% de acerto</p>
+                            <span class="activity-time">Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <div class="activity-item warning">
+                        <div class="activity-icon"><i class="fas fa-exclamation"></i></div>
+                        <div class="activity-info">
+                            <h4>Formação de Sílabas</h4>
+                            <p>Concluída com 70% de acerto</p>
+                            <span class="activity-time">Ontem, 15:45</span>
+                        </div>
+                    </div>
+                    <div class="activity-item success">
+                        <div class="activity-icon"><i class="fas fa-check"></i></div>
+                        <div class="activity-info">
+                            <h4>Palavras com P e B</h4>
+                            <p>Concluída com 88% de acerto</p>
+                            <span class="activity-time">Ontem, 09:20</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Brincando com a Fala. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+    <script>// Inicializar gráficos quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gráfico de Progresso por Categoria
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            const categoryChart = new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Vogais', 'Sílabas', 'Palavras', 'Frases'],
+                    datasets: [{
+                        data: [30, 25, 35, 10],
+                        backgroundColor: [
+                            '#4e54c8',
+                            '#8f94fb',
+                            '#4ecdc4',
+                            '#ff6b6b'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        
+            // Gráfico de Evolução Semanal
+            const progressCtx = document.getElementById('progressChart').getContext('2d');
+            const progressChart = new Chart(progressCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                    datasets: [{
+                        label: 'Progresso (%)',
+                        data: [60, 75, 80, 87],
+                        borderColor: '#4e54c8',
+                        backgroundColor: 'rgba(78, 84, 200, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        
+            // Atualizar dados quando o filtro de tempo for alterado
+            document.getElementById('time-range').addEventListener('change', function() {
+                // Aqui você implementaria a lógica para carregar dados diferentes
+                // baseado no período selecionado
+                console.log('Período selecionado:', this.value);
+                
+                // Exemplo de atualização dos dados
+                // Você faria uma requisição AJAX aqui para buscar os dados atualizados
+            });
+        });</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
